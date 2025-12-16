@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Galería de botones: ejemplos y comparación entre Bootstrap 5 y Tailwind CSS. Ejercicio didáctico." />
+  <meta name="author" content="Ricardo Maldonado Suarez" />
+
+  <title>Ejercicio 1: Galería de Botones | Bootstrap vs Tailwind</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Tailwind config (must be before tailwind CDN) -->
+  <script>
+    window.tailwind = {
+      config: {
+        prefix: 'tw-',
+        corePlugins: { preflight: false },
+        theme: { extend: {} }
+      }
+    };
+  </script>
+  <!-- Tailwind CSS (CDN Play) -->
+  <script src="https://cdn.tailwindcss.com" defer></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-inter" data-theme="light">
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="hero-header" role="banner" aria-label="Hero">
+    <div class="hero-bg-animated" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-top d-flex align-items-start justify-content-between gap-3 flex-column flex-md-row">
+        <div class="hero-content">
+          <div class="badge-container mb-2">
+            <span class="level-badge">NIVEL BÁSICO</span>
+            <span class="time-badge"><i class="bi bi-clock"></i> 15-20 min</span>
+          </div>
+
+          <h1 class="hero-title">Galería de Botones</h1>
+          <p class="hero-subtitle">Domina los botones en Bootstrap 5 y Tailwind CSS</p>
+
+          <div class="framework-pills mt-3" aria-hidden="true">
+            <span class="pill bootstrap-pill"><i class="bi bi-bootstrap"></i> Bootstrap 5</span>
+            <span class="pill tailwind-pill">
+              <svg class="tailwind-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg>
+              Tailwind CSS
+            </span>
+          </div>
+
+          <p class="author mt-3">Por: <strong>Ricardo Maldonado Suarez</strong></p>
+        </div>
+
+        <div class="hero-controls mt-3 mt-md-0 text-end">
+          <div class="d-flex align-items-center gap-2 justify-content-end">
+            <button id="theme-toggle" class="btn btn-sm btn-outline-light btn-theme" aria-pressed="false" title="Cambiar tema">
+              <i class="bi bi-moon-stars"></i>
+            </button>
+            <div class="scroll-indicator">
+              <span>Explorar</span>
+              <i class="bi bi-chevron-double-down"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav Tabs -->
+  <nav class="framework-nav" role="navigation" aria-label="Navegación de frameworks">
+    <div class="container nav-container d-flex gap-2" role="tablist" aria-label="Framework tabs">
+      <button class="nav-tab active" role="tab" aria-selected="true" aria-controls="bootstrap-section" id="tab-bootstrap" data-framework="bootstrap"> <i class="bi bi-bootstrap"></i> Bootstrap 5</button>
+      <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tailwind-section" id="tab-tailwind" data-framework="tailwind"> <i class="bi bi-braces"></i> Tailwind CSS</button>
+      <button class="nav-tab" role="tab" aria-selected="false" aria-controls="comparison-section" id="tab-comparison" data-framework="comparison"> <i class="bi bi-arrows-expand"></i> Comparación</button>
+    </div>
+  </nav>
+
+  <main id="main" class="main-content" role="main">
+    <!-- Bootstrap Section -->
+    <section id="bootstrap-section" class="framework-section active" role="region" aria-labelledby="tab-bootstrap">
+      <div class="container-fluid px-4 px-lg-5 py-5">
+
+        <article class="intro-card bootstrap-accent mb-4 d-flex gap-3 align-items-center">
+          <div class="intro-icon"><i class="bi bi-bootstrap"></i></div>
+          <div class="intro-text">
+            <h2>Botones en Bootstrap 5</h2>
+            <p>Bootstrap proporciona clases predefinidas para crear botones con estilos consistentes. La clase base <code>btn</code> es obligatoria, seguida de una clase de variante de color.</p>
+          </div>
+        </article>
+
+        <!-- Example: Basic Buttons -->
+        <div class="content-section mb-4">
+          <div class="section-header d-flex align-items-center mb-3">
+            <span class="section-number">01</span>
+            <div>
+              <h3>Botones Básicos (Solid)</h3>
+              <p class="mb-0">Variantes de color con fondo sólido</p>
+            </div>
+          </div>
+
+          <div class="demo-card p-4 glass-card">
+            <div class="demo-preview mb-3 d-flex flex-wrap gap-3">
+              <button type="button" class="btn btn-primary btn-wow">Primary</button>
+              <button type="button" class="btn btn-secondary btn-wow">Secondary</button>
+              <button type="button" class="btn btn-success btn-wow">Success</button>
+              <button type="button" class="btn btn-danger btn-wow">Danger</button>
+              <button type="button" class="btn btn-warning btn-wow">Warning</button>
+              <button type="button" class="btn btn-info btn-wow">Info</button>
+              <button type="button" class="btn btn-dark btn-wow">Dark</button>
+            </div>
+
+            <div class="demo-code position-relative">
+              <div class="code-header d-flex justify-content-between align-items-center mb-2">
+                <span class="code-lang">HTML</span>
+                <button class="copy-btn btn btn-sm btn-outline-secondary" data-target="#code-bootstrap-basic"> <i class="bi bi-clipboard"></i> Copiar</button>
+              </div>
+              <pre id="code-bootstrap-basic" class="mb-0"><code>&lt;button class="btn btn-primary btn-wow"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary btn-wow"&gt;Secondary&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional bootstrap sections (outline, sizes, icons...) -->
+        <!-- Keep the same structure as previous version; classes like btn-wow add the enhanced look -->
+
+      </div>
+    </section>
+
+    <!-- Tailwind Section -->
+    <section id="tailwind-section" class="framework-section" role="region" aria-labelledby="tab-tailwind" hidden>
+      <div class="container-fluid px-4 px-lg-5 py-5">
+
+        <article class="intro-card tailwind-accent mb-4 d-flex gap-3 align-items-center">
+          <div class="intro-icon tailwind-icon-large" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="36" height="36"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg>
+          </div>
+          <div class="intro-text">
+            <h2>Botones en Tailwind CSS</h2>
+            <p>Tailwind no tiene componentes predefinidos. Construyes cada botón combinando clases de utilidad para control total.</p>
+          </div>
+        </article>
+
+        <div class="content-section mb-4">
+          <div class="section-header d-flex align-items-center mb-3">
+            <span class="section-number">01</span>
+            <div>
+              <h3>Botones Básicos (Solid)</h3>
+              <p class="mb-0">Construyendo botones desde cero con utilidades</p>
+            </div>
+          </div>
+
+          <div class="demo-card p-4 glass-card">
+            <div class="demo-preview mb-3 d-flex flex-wrap gap-3">
+              <button class="tw-btn-wow tw-bg-blue-500 tw-hover:bg-blue-600 tw-text-white">Primary</button>
+              <button class="tw-btn-wow tw-bg-green-500 tw-hover:bg-green-600 tw-text-white">Success</button>
+              <button class="tw-btn-wow tw-bg-red-500 tw-hover:bg-red-600 tw-text-white">Danger</button>
+            </div>
+
+            <div class="demo-code position-relative">
+              <div class="code-header d-flex justify-content-between align-items-center mb-2">
+                <span class="code-lang">HTML</span>
+                <button class="copy-btn btn btn-sm btn-outline-secondary" data-target="#code-tailwind-basic"> <i class="bi bi-clipboard"></i> Copiar</button>
+              </div>
+              <pre id="code-tailwind-basic" class="mb-0"><code>&lt;button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"&gt;Primary&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison-section" class="framework-section" role="region" aria-labelledby="tab-comparison" hidden>
+      <div class="container-fluid px-4 px-lg-5 py-5">
+        <div class="comparison-header mb-4">
+          <h2>Comparación Lado a Lado</h2>
+          <p>El mismo botón implementado en ambos frameworks</p>
+        </div>
+
+        <div class="comparison-grid row gy-3">
+          <div class="col-12 col-md-6">
+            <div class="comparison-card p-4 glass-card">
+              <h3>Primary</h3>
+              <div class="comparison-row d-flex align-items-center gap-3 mt-3">
+                <div class="comparison-item bootstrap-bg flex-fill">
+                  <span class="framework-label">Bootstrap</span>
+                  <div class="mt-2"><button class="btn btn-primary btn-wow">Primary</button></div>
+                  <code class="d-block mt-2">btn btn-primary</code>
+                </div>
+
+                <div class="comparison-item tailwind-bg flex-fill">
+                  <span class="framework-label">Tailwind</span>
+                  <div class="mt-2"><button class="tw-btn-wow tw-bg-blue-500 tw-hover:bg-blue-600 tw-text-white">Primary</button></div>
+                  <code class="d-block mt-2">bg-blue-500 hover:bg-blue-600 ...</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Más comparaciones si deseas -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mt-5 py-4" role="contentinfo">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p class="mb-0">Ejercicio 1 de 3 | Bootstrap vs Tailwind CSS — Por <strong>Ricardo Maldonado Suarez</strong></p>
+      <div class="footer-nav small text-muted d-flex gap-2">
+        <span class="me-2">01 Galería de Botones</span>
+        <span class="me-2">02 Navbar + Hero</span>
+        <span>03 Dashboard Completo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (defer) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <!-- Custom JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>

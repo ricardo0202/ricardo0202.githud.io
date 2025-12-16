@@ -1,0 +1,170 @@
+:root{
+  --bg: #0f172a;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #7c3aed; /* purple accent */
+  --accent-2: #06b6d4; /* cyan */
+  --glass-alpha: 0.12;
+  --glass-border: rgba(255,255,255,0.08);
+  --text: #0f172a;
+  --glass-blur: 8px;
+}
+
+/* Light / Dark theme variables */
+body[data-theme="light"]{
+  --page-bg: linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);
+  --hero-overlay: rgba(255,255,255,0.6);
+  --card-bg: rgba(255,255,255,0.65);
+  --text: #071127;
+  --muted: #475569;
+  --glass-border: rgba(15,23,42,0.06);
+}
+body[data-theme="dark"]{
+  --page-bg: linear-gradient(180deg,#020617 0%, #07112b 100%);
+  --hero-overlay: rgba(8,8,12,0.4);
+  --card-bg: rgba(6,8,14,0.42);
+  --text: #e6eef8;
+  --muted: #94a3b8;
+  --glass-border: rgba(255,255,255,0.06);
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:var(--page-bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition: background .5s ease, color .25s ease;
+}
+
+/* Animated hero background */
+.hero-header{position:relative;overflow:hidden;padding:3.25rem 0 2rem;border-bottom:0}
+.hero-bg-animated{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background: radial-gradient(600px 240px at 10% 20%, rgba(124,58,237,0.16), transparent 8%),
+              radial-gradient(600px 240px at 90% 70%, rgba(6,182,212,0.12), transparent 10%);
+  opacity:1;
+  transform: translateZ(0);
+  animation: floatShapes 12s ease-in-out infinite;
+  filter: blur(30px);
+}
+@keyframes floatShapes{
+  0%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-12px) scale(1.02)}
+  100%{transform:translateY(0) scale(1)}
+}
+
+.hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto}
+.hero-title{font-size:2.05rem;margin:.15rem 0 .15rem;letter-spacing:-0.01em}
+.hero-subtitle{color:var(--muted);margin:0}
+
+/* Badges & pills */
+.badge-container{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.level-badge,.time-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .6rem;border-radius:999px;font-size:.78rem;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.45));color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .6rem;border-radius:999px;font-size:.85rem;background:rgba(255,255,255,0.08)}
+.bootstrap-pill{background:linear-gradient(90deg,rgba(11,92,255,0.12),rgba(11,92,255,0.06));color:#0446c2}
+.tailwind-pill{background:linear-gradient(90deg,rgba(124,58,237,0.08),rgba(6,182,212,0.06));color:#6b21a8}
+
+/* Nav */
+.framework-nav{position:sticky;top:0;z-index:20;background:transparent;padding:.6rem 0;border-bottom:1px solid rgba(0,0,0,0.04)}
+.nav-container{max-width:1100px;margin:0 auto;padding:0 1rem;display:flex;gap:.5rem}
+.nav-tab{
+  border:0;background:transparent;padding:.45rem .85rem;border-radius:.55rem;color:var(--muted);cursor:pointer;font-weight:600;
+  transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.nav-tab:hover{transform:translateY(-2px)}
+.nav-tab.active{
+  background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));
+  color:var(--accent);
+  box-shadow: 0 6px 20px rgba(12,18,46,0.06);
+}
+
+/* Glass card */
+.glass-card{
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(8,12,24,0.06);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.glass-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(8,12,24,0.12)}
+
+/* Demo preview */
+.demo-preview{display:flex;flex-wrap:wrap;gap:.7rem}
+.demo-card{margin-bottom:1rem}
+
+/* WOW button for Bootstrap */
+.btn-wow{
+  position:relative; overflow:visible; padding:.5rem .9rem; font-weight:600; letter-spacing:.01em;
+  transition: transform .16s cubic-bezier(.2,.9,.3,1), box-shadow .16s ease, filter .16s ease;
+  box-shadow: 0 6px 20px rgba(12,18,46,0.08), inset 0 -3px 8px rgba(255,255,255,0.03);
+  border-radius:10px;
+}
+.btn-wow:active{transform:translateY(1px) scale(.995)}
+.btn-primary.btn-wow{background: linear-gradient(180deg,#2563eb,#1d4ed8); border:0;color:#fff}
+.btn-secondary.btn-wow{background: linear-gradient(180deg,#6b7280,#4b5563); border:0;color:#fff}
+.btn-success.btn-wow{background: linear-gradient(180deg,#10b981,#059669); border:0;color:#fff}
+.btn-danger.btn-wow{background: linear-gradient(180deg,#ef4444,#dc2626); border:0;color:#fff}
+.btn-wow:focus{outline: none; box-shadow: 0 6px 28px rgba(124,58,237,0.18), 0 0 0 6px rgba(124,58,237,0.06)}
+
+/* Neon hover glow */
+.btn-wow:hover{
+  transform: translateY(-6px) scale(1.02);
+  filter: saturate(1.05);
+  box-shadow: 0 20px 50px rgba(124,58,237,0.12), 0 6px 30px rgba(6,182,212,0.06);
+}
+
+/* Tailwind-like WOW button */
+.tw-btn-wow{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.5rem .95rem; font-weight:600; border-radius:10px;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.06);
+}
+.tw-btn-wow:hover{transform:translateY(-6px) scale(1.02); box-shadow: 0 22px 60px rgba(6,182,212,0.08);}
+
+/* Code block */
+.demo-code pre{background:linear-gradient(180deg,rgba(2,6,23,0.9),rgba(4,6,15,0.95)); color:#e6eef8;padding:1rem;border-radius:8px;font-size:.92rem;overflow:auto;border:1px solid rgba(255,255,255,0.03)}
+.copy-btn{font-size:.82rem}
+
+/* Tiny badges & labels */
+.section-number{font-weight:800;color:var(--accent);margin-right:.75rem;font-size:1rem}
+.framework-label{display:inline-block;padding:.2rem .45rem;border-radius:6px;background:rgba(255,255,255,0.04);font-size:.78rem;color:var(--muted)}
+
+/* Footer */
+.site-footer{margin-top:3rem}
+
+/* Focus styles for keyboard users */
+:focus{outline: none}
+button:focus-visible, a:focus-visible{outline: 3px solid rgba(124,58,237,0.16);outline-offset:3px;border-radius:8px}
+
+/* Responsive tweaks */
+@media (min-width: 992px){
+  .hero-title{font-size:2.6rem}
+}
+
+/* Subtle floating icon animation for badges */
+.badge-container .pill{transition: transform .6s ease}
+@keyframes pillFloat{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.pill{animation: pillFloat 8s ease-in-out infinite}
+
+/* Tiny shimmer for important buttons (optional) */
+.btn-wow::after{
+  content:"";
+  position:absolute;left:-40%;top:-20%;width:180%;height:120%;
+  background:linear-gradient(120deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.02) 100%);
+  transform:translateX(-100%) rotate(8deg);
+  transition: transform .9s cubic-bezier(.2,.9,.3,1);
+  pointer-events:none;border-radius:inherit;
+}
+.btn-wow:hover::after{transform:translateX(0) rotate(8deg);opacity:.9}
+
+/* small utilities */
+.mt-3{margin-top:1rem}
+.mb-0{margin-bottom:0}
